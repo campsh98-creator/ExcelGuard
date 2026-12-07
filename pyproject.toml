@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "excelguard"
+version = "0.7.0"
+description = "Open-source, local-first Excel inspection, safe correction, and independent validation tool."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "ExcelGuard Contributors" },
+]
+keywords = ["excel", "xlsx", "ooxml", "validation", "repair", "local-first"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "openpyxl>=3.1.5",
+  "pypdf>=5.0.0",
+  "pywin32>=308; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+pivot = ["excel-mcp-server==2.3.8"]
+online = ["groq>=1.7,<2", "httpx>=0.28,<1", "jsonschema>=4.23,<5"]
+ui = ["PySide6-Essentials>=6.8.0"]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.8.0",
+  "pillow>=10.4.0",
+]
+
+[project.scripts]
+excelguard = "excelguard.cli:main"
+excelguard-gui = "excelguard.gui:main"
+excelguard-modern = "excelguard.ui.app:main"
+
+[tool.setuptools]
+license-files = ["LICENSE", "NOTICE.md", "licenses/*.txt"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "com: tests requiring Microsoft Excel COM on Windows",
+  "gui: Tkinter GUI end-to-end tests",
+  "ui: PySide6 modern desktop UI tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]

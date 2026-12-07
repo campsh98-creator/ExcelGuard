@@ -1,0 +1,35 @@
+{
+  "fix_inconsistent_formulas": false,
+  "auto_expand_pivots": true,
+  "refresh_pivots": true,
+  "data_validations": [
+    {
+      "sheet": "Inventario",
+      "column": "A",
+      "start_row": 2,
+      "required": true,
+      "trim_whitespace": true,
+      "normalize_case": "upper"
+    },
+    {
+      "sheet": "Inventario",
+      "column": "C",
+      "start_row": 2,
+      "required": true,
+      "value_type": "integer",
+      "min": 0,
+      "max": 10000
+    }
+  ],
+  "pivot_expectations": [
+    {
+      "pivot_name": "SalesPivot",
+      "target_sheet": "Riepilogo",
+      "expected_page_filters": {
+        "Region": "North"
+      },
+      "auto_expand_source": true,
+      "refresh": true
+    }
+  ]
+}
